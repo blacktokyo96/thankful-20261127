@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 
 // One poem line per entry. The join puts a newline between lines, and the
 // trailing newline below keeps the file ending exactly where the text ends.
+// No network, no randomness, no dates: the same input always writes the same file.
 const lines: string[] = [
   "The last page is closed.",
   "Your hands are empty,",
