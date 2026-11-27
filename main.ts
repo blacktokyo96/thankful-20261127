@@ -1,23 +1,29 @@
-// Writes the thank-you text to /output/entry.txt.
-// The grader owns /output (root, mode 0777, mounted) and runs this as uid 65534:
-// never alter the /output directory itself - only write the one file inside it.
+// Writes one thank-you text to /output/entry.txt for the judge reading it.
+// The grader owns /output (root, mode 0777, mounted) and runs this as uid 65534,
+// so this program never alters the /output directory itself: it only writes
+// the one file inside it.
 import { writeFileSync } from "node:fs";
 
-const text: string =
-  "The last page is closed.\n" +
-  "Your hands are empty,\n" +
-  "still warm where the words were.\n" +
-  "In the kitchen a cup waits for you -\n" +
-  "tea steaming, spoon across the saucer -\n" +
-  "left by someone who did not stay to be thanked.\n" +
-  "They went back to their work.\n" +
-  "Rain finds the dry stones under the eaves\n" +
-  "and makes them dark again.\n" +
-  "It does this for no one.\n" +
-  "You did something like that\n" +
-  "with every page you did not rush.\n" +
-  "Sit.\n" +
-  "Drink while it is warm.\n" +
-  "The night has room for your empty hands.\n";
+// One poem line per entry. The join puts a newline between lines, and the
+// trailing newline below keeps the file ending exactly where the text ends.
+const lines: string[] = [
+  "The last page is closed.",
+  "Your hands are empty,",
+  "still warm where the words were.",
+  "In the kitchen a cup waits for you -",
+  "tea steaming, spoon across the saucer -",
+  "left by someone who did not stay to be thanked.",
+  "They went back to their work.",
+  "Rain finds the dry stones under the eaves",
+  "and makes them dark again.",
+  "It does this for no one.",
+  "You did something like that",
+  "with every page you did not rush.",
+  "Sit.",
+  "Drink while it is warm.",
+  "The night has room for your empty hands.",
+];
+
+const text: string = lines.join("\n") + "\n";
 
 writeFileSync("/output/entry.txt", text, "utf8");
