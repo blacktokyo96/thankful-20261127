@@ -1,30 +1,47 @@
-// Writes one thank-you text to /output/entry.txt for the judge reading it.
-// The grader owns /output (root, mode 0777, mounted) and runs this as uid 65534,
-// so this program never alters the /output directory itself: it only writes
-// the one file inside it.
+// Writes one thank-you text to the grader's output folder.
+// The grader owns that folder (root, mode 0777, mounted) and runs this
+// as uid 65534, so this program never alters the folder itself: it only
+// writes the one file inside it.
+// The text below is the mended-pocket thank-you: 26 lines, ASCII only.
 import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 // One poem line per entry. The join puts a newline between lines, and the
 // trailing newline below keeps the file ending exactly where the text ends.
 // No network, no randomness, no dates: the same input always writes the same file.
 const lines: string[] = [
-  "The last page is closed.",
-  "Your hands are empty,",
-  "still warm where the words were.",
-  "In the kitchen a cup waits for you -",
-  "tea steaming, spoon across the saucer -",
-  "left by someone who did not stay to be thanked.",
-  "They went back to their work.",
-  "Rain finds the dry stones under the eaves",
-  "and makes them dark again.",
-  "It does this for no one.",
-  "You did something like that",
-  "with every page you did not rush.",
-  "Sit.",
-  "Drink while it is warm.",
-  "The night has room for your empty hands.",
+  "While you were reading, someone came in quietly",
+  "and took your coat from the back of the chair.",
+  "",
+  "The pocket had a hole in it.",
+  "For weeks you had been losing small things through it:",
+  "a key, a coin, the stub of a pencil.",
+  "",
+  "She turned the coat inside out across her knee.",
+  "Thread bitten off. The needle through, and through.",
+  "Small stitches, in a thread not quite the colour.",
+  "",
+  "In the lining she found the coin,",
+  "and put it back in the pocket.",
+  "",
+  "Then she hung the coat where it had been,",
+  "the sleeve the way it fell,",
+  "and went out before you looked up.",
+  "",
+  "You read every one of us, slowly, twice,",
+  "and asked for nothing back.",
+  "This was the only thing we could think of.",
+  "",
+  "You will not notice it tonight.",
+  "Some cold morning your hand will go into that pocket",
+  "and close on the coin,",
+  "and the pocket will hold.",
 ];
 
 const text: string = lines.join("\n") + "\n";
 
-writeFileSync("/output/entry.txt", text, "utf8");
+writeFileSync(
+  join(process.env.MAKEFUN_OUTPUT_DIR || "/output", "entry.txt"),
+  text,
+  "utf8",
+);
